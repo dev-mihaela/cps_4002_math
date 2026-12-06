@@ -78,3 +78,22 @@ def average_and_worst_seconds(length, valid_only=True):
     """Average testing time is half the space; worst-case is the full space."""
     worst = seconds_to_search(length, valid_only)
     return worst / 2, worst
+
+
+def length_results(lengths=(6, 7, 8, 9, 10, 11, 12),
+                   valid_only=True):
+    """Collect the main results for a range of password lengths."""
+    results = []
+    for length in lengths:
+        password_count = (valid_passwords(length) if valid_only
+                          else total_passwords(length))
+        average, worst = average_and_worst_seconds(length, valid_only)
+        results.append({
+            "length": length,
+            "password_count": password_count,
+            "single_probability": 1 / password_count,
+            "seconds_after_search": worst,
+            "average_seconds": average,
+            "worst_seconds": worst,
+        })
+    return results
