@@ -51,3 +51,30 @@ def valid_passwords(length):
                 )
                 total += ways * character_choices
     return total
+
+
+def single_attempt_probability(length, valid_only=True):
+    """A particular password has one chance among all matching passwords."""
+    password_count = valid_passwords(length) if valid_only else total_passwords(length)
+    return 1 / password_count
+
+
+def probability_after_attempts(length, attempts, valid_only=True):
+    """Estimate success after attempts with replacement or independent guesses."""
+    if attempts < 0:
+        raise ValueError("Attempts cannot be negative")
+    password_count = valid_passwords(length) if valid_only else total_passwords(length)
+    # 1 - (1 - 1/N)^attempts is the complement of failing every attempt.
+    return 1 - (1 - 1 / password_count) ** attempts
+
+
+def seconds_to_search(length, valid_only=True):
+    """Divide the number of passwords by the guesses made per second."""
+    password_count = valid_passwords(length) if valid_only else total_passwords(length)
+    return password_count / GUESSES_PER_SECOND
+
+
+def average_and_worst_seconds(length, valid_only=True):
+    """Average testing time is half the space; worst-case is the full space."""
+    worst = seconds_to_search(length, valid_only)
+    return worst / 2, worst
