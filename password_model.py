@@ -97,3 +97,8 @@ def length_results(lengths=(6, 7, 8, 9, 10, 11, 12),
             "worst_seconds": worst,
         })
     return results
+
+
+def five_attempt_lockout_probability(length, valid_only=True):
+    """Calculate success before a five-attempt lockout activates."""
+    return probability_after_attempts(length, 5, valid_only)
