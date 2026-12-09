@@ -11,9 +11,8 @@ from password_model import (
     valid_passwords,
 )
 
-
+#  Convert seconds into a short display in familiar units.
 def display_time(seconds):
-    """Convert seconds into a short display in familiar units."""
     if seconds < 60:
         return f"{seconds:.3g} seconds"
     minutes = seconds / 60
@@ -31,8 +30,8 @@ def display_time(seconds):
     return f"{years:.3e} years"
 
 
+# Print the key model values for one password length.
 def print_results(length):
-    """Print the key model values for one password length."""
     all_passwords = total_passwords(length)
     matching_passwords = valid_passwords(length)
     print(f"Password length: {length}")

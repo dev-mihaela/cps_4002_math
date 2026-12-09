@@ -12,7 +12,6 @@ from password_model import (
     valid_passwords,
 )
 
-
 class PasswordModelTests(unittest.TestCase):
     def test_eight_positions_have_72_choices(self):
         self.assertEqual(total_passwords(8), 72 ** 8)
@@ -47,7 +46,6 @@ class PasswordModelTests(unittest.TestCase):
             five_attempt_lockout_probability(8),
             probability_after_attempts(8, 5),
         )
-
 
 if __name__ == "__main__":
     unittest.main()

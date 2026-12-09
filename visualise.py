@@ -1,7 +1,6 @@
 """Create two visualisations for the password model."""
 
 import matplotlib.pyplot as plt
-
 from password_model import length_results
 
 
