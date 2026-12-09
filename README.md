@@ -1,6 +1,6 @@
 # Password Security Mathematical Model
 
-A small Python application modelling the size and guessing risk of password spaces under a university password policy. It compares password lengths from 6 to 12 characters, estimates guessing probabilities and times, and displays two charts.
+This is a small Python application modelling the size and guessing risk of password spaces under a university password policy. It compares password lengths from 6 to 12 characters, estimates guessing probabilities and times, and displays two charts.
 
 ## Requirements
 
